@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Albuquerque Rosa · desenhos e aquarelas de Juliana Rosa</title>
+  <meta name="description" content="Desenhos e aquarelas feitos à mão por Juliana Rosa, em Goiânia. Prints, edições numeradas e originais.">
+  <link rel="preload" href="fonts/ysabeau-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/asa.webp" as="image">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <canvas class="folha" aria-hidden="true"></canvas>
+  <span class="gota" aria-hidden="true"></span>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="seta" viewBox="0 0 24 24">
+      <path d="M3 12.4c5-.5 10-.6 16.5-.3M13.6 6.2c1.7 2.5 3.6 4.5 6.2 5.9-2.6 1.2-4.7 3-6.5 5.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <header class="topo">
+    <a class="topo__marca" href="#inicio">Albuquerque Rosa</a>
+    <nav class="topo__nav" aria-label="Principal">
+      <a href="#loja">Loja</a>
+      <a href="#obras">Obras</a>
+      <a href="#encomendas">Encomendas</a>
+      <a class="topo__so-largo" href="#lista">Lista</a>
+      <span class="topo__sacola">Sacola 0</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="abertura" id="inicio" aria-label="Apresentação">
+      <h1>Albuquerque<br>Rosa</h1>
+
+      <figure class="abertura__obra">
+        <img src="img/asa.webp" data-obra="asa" width="1280" height="1085" fetchpriority="high"
+             alt="Aquarela de uma asa aberta de rolieiro-azul, com penas turquesa, azul-cobalto, castanhas e um toque de vermelho.">
+        <figcaption><b>Asa de um rolieiro-azul</b> Albrecht Dürer, c. 1500–1512</figcaption>
+      </figure>
+
+      <div class="abertura__texto">
+        <p>Desenhos e aquarelas de Juliana Rosa, feitos à mão em Goiânia. Do print à obra original.</p>
+        <div class="abertura__acoes">
+          <a class="botao" href="#loja">Ver a loja</a>
+          <a class="elo" href="#lista">Avise-me dos lançamentos</a>
+        </div>
+      </div>
+
+      <div class="bandeja" role="group" aria-label="Tintas para pintar o fundo da página">
+        <button class="pote" type="button" data-cor="1c7080" aria-pressed="false" aria-label="Azul-mar" style="--tinta:#1c7080"></button>
+        <button class="pote" type="button" data-cor="284696" aria-pressed="false" aria-label="Cobalto" style="--tinta:#284696"></button>
+        <button class="pote" type="button" data-cor="aa2c54" aria-pressed="false" aria-label="Carmim" style="--tinta:#aa2c54"></button>
+        <button class="pote" type="button" data-cor="c98a1e" aria-pressed="false" aria-label="Ocre" style="--tinta:#c98a1e"></button>
+        <button class="pote" type="button" data-cor="5f7f3a" aria-pressed="false" aria-label="Verde-seiva" style="--tinta:#5f7f3a"></button>
+        <button class="lavar" type="button" aria-label="Lavar o papel" title="Lavar o papel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c3.1 4 5.7 7.2 5.7 10.7a5.7 5.7 0 0 1-11.4 0c0-3.5 2.6-6.7 5.7-10.7ZM9.3 14.3c.1 1.5 1 2.6 2.5 2.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Lavar</span>
+        </button>
+      </div>
+      <p class="convite"><span class="convite__mouse">O fundo é papel de aquarela: passe o mouse para molhar, clique ou arraste para pintar.</span><span class="convite__toque">O fundo é papel de aquarela: toque nele para pintar.</span></p>
+    </section>
+
+    <section class="obras" id="obras" aria-labelledby="obras-titulo">
+      <figure class="obra obra--rigi">
+        <img src="img/rigi.webp" data-obra="rigi" width="1240" height="825" loading="lazy"
+             alt="Aquarela de uma montanha azul envolta em névoa ao amanhecer, refletida num lago com barcos.">
+        <figcaption><b>O Rigi azul, nascer do sol</b> J. M. W. Turner, 1842</figcaption>
+      </figure>
+
+      <div class="obras__titulo">
+        <h2 id="obras-titulo">Do mar e do jardim</h2>
+        <p>Peixes, flores, árvores e céus: o caderno dela volta sempre a eles.</p>
+        <p class="provisorio">As obras desta página são aquarelas célebres em domínio público. Estão aqui só para testar o layout e vão dar lugar às da Juliana.</p>
+      </div>
+
+      <figure class="obra obra--fritilaria">
+        <img src="img/fritilaria.webp" data-obra="fritilaria" width="776" height="974" loading="lazy"
+             alt="Aquarela de fritilárias: flores roxas em xadrez, pendentes de hastes verdes finas.">
+        <figcaption><b>Fritilária</b> Charles Rennie Mackintosh, 1915</figcaption>
+      </figure>
+
+      <figure class="obra obra--hammamet">
+        <img src="img/hammamet.webp" data-obra="hammamet" width="1000" height="1291" loading="lazy"
+             alt="Aquarela quase abstrata em quadrados de azul, vermelho, rosa, verde e amarelo.">
+        <figcaption><b>Motivo de Hammamet</b> Paul Klee, 1914</figcaption>
+      </figure>
+
+      <figure class="obra obra--barco">
+        <img src="img/barco.webp" data-obra="barco" width="1229" height="852" loading="lazy"
+             alt="Aquarela de dois homens numa canoa azul, num rio escuro sob nuvens brancas.">
+        <figcaption><b>O barco azul</b> Winslow Homer, 1892</figcaption>
+      </figure>
+
+      <figure class="obra obra--lebre">
+        <img src="img/lebre.webp" data-obra="lebre" width="1000" height="980" loading="lazy"
+             alt="Aquarela de uma lebre deitada, com cada pelo castanho pintado fio a fio.">
+        <figcaption><b>Jovem lebre</b> Albrecht Dürer, 1502</figcaption>
+      </figure>
+
+      <figure class="obra obra--jardim">
+        <img src="img/jardim.webp" data-obra="jardim" width="1240" height="813" loading="lazy"
+             alt="Aquarela de um jardim de flores vermelhas e amarelas diante de uma casa de telhado branco e do mar.">
+        <figcaption><b>Jardim florido e bangalô, Bermudas</b> Winslow Homer, 1899</figcaption>
+      </figure>
+    </section>
+
+    <section class="loja" id="loja" aria-labelledby="loja-titulo">
+      <div class="loja__titulo">
+        <h2 id="loja-titulo">Comece pelo degrau que couber</h2>
+        <p>A mesma obra pode vir em três formas. Dá para começar por um print e voltar depois para o original.</p>
+      </div>
+
+      <a class="degrau degrau--print" href="#lista">
+        <img src="img/relva.webp" data-obra="relva" width="1000" height="1289" loading="lazy" alt="">
+        <span class="degrau__traco" aria-hidden="true"></span>
+        <h3>Print</h3>
+        <p>Impressão fine art em formato pequeno. Papel e tamanhos a confirmar.</p>
+        <p class="degrau__preco">a partir de R$ —</p>
+      </a>
+      <a class="degrau degrau--edicao" href="#lista">
+        <img src="img/relva.webp" data-obra="relva" width="1000" height="1289" loading="lazy" alt="">
+        <span class="degrau__traco" aria-hidden="true"></span>
+        <h3>Edição limitada</h3>
+        <p>Poucas cópias, assinadas e numeradas à mão, com certificado de autenticidade.</p>
+        <p class="degrau__preco">a partir de R$ —</p>
+      </a>
+      <a class="degrau degrau--original" href="#lista">
+        <img src="img/relva.webp" data-obra="relva" width="1000" height="1289" loading="lazy" alt="">
+        <span class="degrau__traco" aria-hidden="true"></span>
+        <h3>Original</h3>
+        <p>A peça única, feita pela mão dela, com certificado.</p>
+        <p class="degrau__preco">preço por obra, a definir</p>
+      </a>
+      <p class="loja__nota">Preços ainda não definidos. Os botões da loja vão levar ao checkout escolhido. Na imagem, “O grande tufo de relva”, de Albrecht Dürer, 1503.</p>
+    </section>
+
+    <section class="fecho" aria-label="Encomendas e lista de lançamentos">
+      <div class="encomendas" id="encomendas">
+        <h2>Encomendas</h2>
+        <p>Retratos, obras sob medida e murais. Um dos projetos dela é a parede de um quarto infantil.</p>
+        <p>Conte a ideia, o tamanho e o prazo, e ela responde com o valor e a forma de trabalhar.</p>
+        <a class="elo" href="https://www.instagram.com/ju_rosa_/" rel="noopener">Falar com ela no Instagram <svg aria-hidden="true"><use href="#seta"/></svg></a>
+      </div>
+
+      <form class="lista" id="lista" novalidate>
+        <h2>Lista de lançamentos</h2>
+        <p>As edições saem com data marcada. Quem está na lista fica sabendo antes de todo mundo.</p>
+        <label for="email">Seu e-mail</label>
+        <div class="lista__campo">
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nome@exemplo.com" required aria-describedby="lista-msg">
+          <button class="botao" type="submit">Entrar na lista</button>
+        </div>
+        <p class="lista__msg" id="lista-msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><b>Albuquerque Rosa</b> · Juliana Rosa · Goiânia, GO</p>
+    <p><a class="elo" href="https://www.instagram.com/ju_rosa_/" rel="noopener">Instagram @ju_rosa_</a></p>
+    <p class="rodape__nota">Protótipo: obras, títulos e preços provisórios. Reproduções em domínio público, via Wikimedia Commons.</p>
+  </footer>
+
+  <script src="js/tintas.js" defer></script>
+  <script src="js/aquarela.js" defer></script>
+  <script src="js/lista.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T12:00:00Z",
+  "title": "Design System: Albuquerque Rosa",
+  "extensions": {
+    "colorMeta": {
+      "cobalto": {
+        "role": "primary",
+        "displayName": "Cobalt Glaze",
+        "canonical": "oklch(41.4% 0.170 266)",
+        "tonalRamp": [
+          "#070B14",
+          "#162343",
+          "#273E79",
+          "#385AB4",
+          "#577DDB",
+          "#85A4E8",
+          "#B6C9F3",
+          "#E8EFFD"
+        ]
+      },
+      "cobalto-fundo": {
+        "role": "primary",
+        "displayName": "Deep Cobalt"
+      },
+      "cobalto-claro": {
+        "role": "primary",
+        "displayName": "Pale Cobalt",
+        "canonical": "oklch(87.5% 0.047 271)",
+        "tonalRamp": [
+          "#0A0B0E",
+          "#22252E",
+          "#3C4152",
+          "#586079",
+          "#79819C",
+          "#9EA5B8",
+          "#C5C9D5",
+          "#EDEEF2"
+        ]
+      },
+      "vermelhao": {
+        "role": "secondary",
+        "displayName": "Betta Vermilion",
+        "canonical": "oklch(62.8% 0.182 37)",
+        "tonalRamp": [
+          "#130805",
+          "#3F170B",
+          "#71250D",
+          "#A83309",
+          "#CF5835",
+          "#E28B72",
+          "#F1BBAB",
+          "#FDEAE4"
+        ]
+      },
+      "vermelhao-escuro": {
+        "role": "secondary",
+        "displayName": "Fired Vermilion",
+        "canonical": "oklch(55.7% 0.170 37)",
+        "tonalRamp": [
+          "#130806",
+          "#3E180E",
+          "#6F2814",
+          "#A43917",
+          "#CB5C3C",
+          "#DE8D76",
+          "#EEBCAD",
+          "#FCEAE5"
+        ]
+      },
+      "vermelhao-fundo": {
+        "role": "secondary",
+        "displayName": "Kiln Vermilion"
+      },
+      "mar": {
+        "role": "tertiary",
+        "displayName": "Sea Teal",
+        "canonical": "oklch(59.8% 0.089 204)",
+        "tonalRamp": [
+          "#060D0D",
+          "#0F2A2C",
+          "#154A4F",
+          "#166E75",
+          "#419098",
+          "#7CB0B5",
+          "#B2D0D3",
+          "#E7F1F2"
+        ]
+      },
+      "mar-escuro": {
+        "role": "tertiary",
+        "displayName": "Deep Sea",
+        "canonical": "oklch(47.6% 0.072 205)",
+        "tonalRamp": [
+          "#070C0D",
+          "#15292B",
+          "#22494D",
+          "#2F6C72",
+          "#528D94",
+          "#85AEB2",
+          "#B6CED1",
+          "#E8F0F1"
+        ]
+      },
+      "mar-fundo": {
+        "role": "tertiary",
+        "displayName": "Sea Floor"
+      },
+      "rejunte": {
+        "role": "neutral",
+        "displayName": "Grout White",
+        "canonical": "oklch(98.7% 0.003 229)",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#242526",
+          "#414243",
+          "#606162",
+          "#818383",
+          "#A3A5A6",
+          "#C7C9CA",
+          "#EDEFF0"
+        ]
+      },
+      "esmalte": {
+        "role": "neutral",
+        "displayName": "Glaze White",
+        "canonical": "oklch(94.0% 0.007 234)",
+        "tonalRamp": [
+          "#080C0E",
+          "#222628",
+          "#3F4345",
+          "#5E6264",
+          "#7F8386",
+          "#A1A6A9",
+          "#C5CACD",
+          "#EAEFF2"
+        ]
+      },
+      "esmalte-fundo": {
+        "role": "neutral",
+        "displayName": "Shaded Glaze"
+      },
+      "anil": {
+        "role": "neutral",
+        "displayName": "Ultramarine Ink",
+        "canonical": "oklch(26.6% 0.087 270)",
+        "tonalRamp": [
+          "#090B10",
+          "#1F2435",
+          "#37405F",
+          "#515F8D",
+          "#7180B1",
+          "#98A4C8",
+          "#C1C9DF",
+          "#ECEEF6"
+        ]
+      },
+      "anil-suave": {
+        "role": "neutral",
+        "displayName": "Soft Ultramarine",
+        "canonical": "oklch(42.3% 0.085 272)",
+        "tonalRamp": [
+          "#0A0B10",
+          "#202434",
+          "#38405E",
+          "#535E8B",
+          "#7380AF",
+          "#99A4C7",
+          "#C2C8DE",
+          "#ECEEF6"
+        ]
+      },
+      "branco": {
+        "role": "neutral",
+        "displayName": "White"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The wordmark in the cobalt name tile only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings (h2), sized from the tile's own width."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Price-step names (h3)."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "The label of the primary action tile."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Introductory sentence in a text tile, max 34ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and paragraphs."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav tiles and form labels; 700 for emphasised labels."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Artwork caption plates."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "House exponential ease-out for every transition."
+      },
+      {
+        "name": "tile-turn",
+        "value": "transform 0.9s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Pattern tile quarter turn; 0.6s while pressed."
+      },
+      {
+        "name": "glaze-shift",
+        "value": "background-color 0.3s–0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Hover deepening of a tile's glaze."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "transform: translateX(4px) over 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Arrow on action tiles and arrow links on hover."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition-duration: 0.01ms",
+        "purpose": "Under prefers-reduced-motion every transition, including the tile turn, is instant."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "max-width: 700px",
+        "purpose": "2 columns, 5px grout, rows grow with text."
+      },
+      {
+        "name": "wide",
+        "value": "min-width: 701px",
+        "purpose": "Shared --tile-a: all panels use the first panel's tile size, fitted to the first viewport."
+      },
+      {
+        "name": "tablet",
+        "value": "max-width: 1100px",
+        "purpose": "4 columns; desktop-only pattern tiles drop out."
+      },
+      {
+        "name": "wall-max",
+        "value": "1320px",
+        "purpose": "Maximum wall width before the height limit applies."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Action Tile",
+      "kind": "button",
+      "refersTo": "tile-action",
+      "description": "Primary action: a whole vermilion tile with an expanded label, a sub-line and an arrow.",
+      "html": "<a class=\"ds-tile-action\" href=\"#\"><span class=\"ds-tile-action__label\">Ver a loja</span><span class=\"ds-tile-action__sub\">Prints, edições e originais</span><svg class=\"ds-tile-action__arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15M13 5.5 19.5 12 13 18.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-tile-action { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.3rem; width: 320px; height: 160px; padding: 1.4rem; background: var(--vermelhao-escuro, #C2431B); color: #fff; border-radius: 2px; text-decoration: none; font-family: Archivo, system-ui, sans-serif; transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-tile-action:hover { background: #A8381A; } .ds-tile-action:focus-visible { outline: 3px solid var(--vermelhao, #E0552A); outline-offset: 3px; } .ds-tile-action__label { font-stretch: 125%; font-variation-settings: 'wdth' 125; font-weight: 800; font-size: 2.2rem; line-height: 1; letter-spacing: -0.02em; } .ds-tile-action__sub { font-size: 0.9rem; } .ds-tile-action__arrow { position: absolute; top: 1.4rem; right: 1.4rem; width: 2.2rem; height: 2.2rem; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); } .ds-tile-action:hover .ds-tile-action__arrow { transform: translateX(4px); }"
+    },
+    {
+      "name": "Pattern Tile",
+      "kind": "custom",
+      "refersTo": "tile-pattern",
+      "description": "Signature: a multi-band Truchet module that joins at any rotation and turns 90° per press.",
+      "html": "<button class=\"ds-tile-pattern\" type=\"button\" aria-label=\"Girar este azulejo\" onclick=\"this.style.setProperty('--r',(parseFloat(this.style.getPropertyValue('--r'))||0)+90+'deg')\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect width=\"100\" height=\"100\" fill=\"#E7ECEF\"/><g fill=\"none\" stroke-width=\"5\"><path d=\"M31 0 A31 31 0 0 1 0 31 M69 100 A31 31 0 0 1 100 69\" stroke=\"#2C8F98\"/><path d=\"M40.5 0 A40.5 40.5 0 0 1 0 40.5 M59.5 100 A40.5 40.5 0 0 1 100 59.5\" stroke=\"#1E3FA6\"/><path d=\"M50 0 A50 50 0 0 1 0 50 M50 100 A50 50 0 0 1 100 50\" stroke=\"#E0552A\"/><path d=\"M59.5 0 A59.5 59.5 0 0 1 0 59.5 M40.5 100 A59.5 59.5 0 0 1 100 40.5\" stroke=\"#1E3FA6\"/><path d=\"M69 0 A69 69 0 0 1 0 69 M31 100 A69 69 0 0 1 100 31\" stroke=\"#2C8F98\"/></g></svg></button>",
+      "css": ".ds-tile-pattern { display: block; width: 160px; height: 160px; padding: 0; border: 0; border-radius: 2px; overflow: hidden; background: #E7ECEF; cursor: pointer; } .ds-tile-pattern svg { display: block; width: 100%; height: 100%; transform: rotate(var(--r, 0deg)); transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); } .ds-tile-pattern:hover svg { filter: saturate(1.15); } .ds-tile-pattern:active svg { transition-duration: 0.6s; } .ds-tile-pattern:focus-visible { outline: 3px solid #E0552A; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-tile-pattern svg { transition-duration: 0.01ms; } }"
+    },
+    {
+      "name": "Cobalt Tile",
+      "kind": "card",
+      "refersTo": "tile-cobalt",
+      "description": "A whole cobalt tile region holding a heading and Pale Cobalt secondary text.",
+      "html": "<div class=\"ds-tile-cobalt\"><h2>Do mar e do jardim</h2><p>Peixes, flores, árvores e céus: o caderno dela volta sempre a eles.</p></div>",
+      "css": ".ds-tile-cobalt { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.75rem; width: 240px; height: 240px; padding: 1.4rem; background: var(--cobalto, #1E3FA6); color: #fff; border-radius: 2px; font-family: Archivo, system-ui, sans-serif; } .ds-tile-cobalt h2 { margin: 0; font-stretch: 125%; font-variation-settings: 'wdth' 125; font-weight: 800; font-size: 1.9rem; line-height: 1; letter-spacing: -0.02em; } .ds-tile-cobalt p { margin: 0; font-size: 0.88rem; line-height: 1.4; color: var(--cobalto-claro, #CAD5F6); }"
+    },
+    {
+      "name": "Price Step Tile",
+      "kind": "card",
+      "refersTo": "tile-glaze",
+      "description": "A glaze tile on the price ladder; the whole tile is the link and it deepens on hover.",
+      "html": "<a class=\"ds-tile-step\" href=\"#\"><h3>Print</h3><p>Impressão fine art em formato pequeno.</p><p class=\"ds-tile-step__price\">a partir de R$ —</p></a>",
+      "css": ".ds-tile-step { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.45rem; width: 320px; height: 160px; padding: 1.4rem; background: var(--esmalte, #E7ECEF); color: var(--anil, #16204F); border-radius: 2px; text-decoration: none; font-family: Archivo, system-ui, sans-serif; transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-tile-step:hover { background: #D7DFE5; } .ds-tile-step:focus-visible { outline: 3px solid #E0552A; outline-offset: 3px; } .ds-tile-step h3 { margin: 0; font-stretch: 125%; font-variation-settings: 'wdth' 125; font-weight: 800; font-size: 1.6rem; line-height: 1; letter-spacing: -0.02em; } .ds-tile-step p { margin: 0; font-size: 0.92rem; line-height: 1.4; } .ds-tile-step__price { font-weight: 700; font-size: 1rem; }"
+    },
+    {
+      "name": "Artwork Tile with Caption Plate",
+      "kind": "card",
+      "refersTo": "caption-plate",
+      "description": "Artwork cropped to fill its cell block; a small glaze plate carries title, technique and year.",
+      "html": "<figure class=\"ds-tile-art\"><div class=\"ds-tile-art__img\"></div><figcaption><b>Título a confirmar</b> Duas árvores · aquarela, 2025</figcaption></figure>",
+      "css": ".ds-tile-art { position: relative; margin: 0; width: 320px; height: 240px; overflow: hidden; border-radius: 2px; background: #E7ECEF; font-family: Archivo, system-ui, sans-serif; } .ds-tile-art__img { width: 100%; height: 100%; background: #2C8F98; } .ds-tile-art figcaption { position: absolute; left: 0; bottom: 0; max-width: calc(100% - 1rem); padding: 0.5rem 0.75rem 0.55rem; background: var(--esmalte, #E7ECEF); color: var(--anil, #16204F); font-size: 0.78rem; line-height: 1.3; } .ds-tile-art figcaption b { display: block; font-size: 0.86rem; font-weight: 700; }"
+    },
+    {
+      "name": "Navigation Strip",
+      "kind": "nav",
+      "refersTo": "nav-tile",
+      "description": "A slim row of glaze tiles separated by grout; hover fills with cobalt.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__mark\" href=\"#\">Albuquerque Rosa</a><a href=\"#\">Loja</a><a href=\"#\">Obras</a><a href=\"#\">Encomendas</a><span class=\"ds-nav__bag\">Sacola 0</span></nav>",
+      "css": ".ds-nav { display: flex; gap: 6px; background: #F9FBFC; padding: 6px; font-family: Archivo, system-ui, sans-serif; } .ds-nav > * { display: flex; align-items: center; height: 3rem; padding: 0 1rem; background: var(--esmalte, #E7ECEF); color: var(--anil, #16204F); font-size: 0.9rem; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:hover { background: var(--cobalto, #1E3FA6); color: #fff; } .ds-nav a:focus-visible { outline: 3px solid #E0552A; outline-offset: 3px; } .ds-nav__mark { font-stretch: 125%; font-variation-settings: 'wdth' 125; font-weight: 800 !important; color: var(--cobalto, #1E3FA6) !important; } .ds-nav__mark:hover { color: #fff !important; } .ds-nav__bag { color: var(--anil-suave, #3E4A7C) !important; }"
+    },
+    {
+      "name": "Email Field and Submit",
+      "kind": "input",
+      "refersTo": "input-email",
+      "description": "Glaze field with a vermilion submit on a cobalt tile; vermilion border on error.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-email\">Seu e-mail</label><div class=\"ds-field__row\"><input id=\"ds-email\" type=\"email\" placeholder=\"nome@exemplo.com\"><button type=\"button\">Entrar na lista</button></div></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 0.5rem; width: 420px; padding: 1.4rem; background: var(--cobalto, #1E3FA6); color: #fff; border-radius: 2px; font-family: Archivo, system-ui, sans-serif; } .ds-field label { font-size: 0.85rem; font-weight: 500; } .ds-field__row { display: flex; gap: 6px; flex-wrap: wrap; } .ds-field input { flex: 1 1 14rem; min-width: 0; height: 3.1rem; padding: 0 1rem; border: 2px solid transparent; border-radius: 2px; background: var(--esmalte, #E7ECEF); color: var(--anil, #16204F); font: inherit; } .ds-field input::placeholder { color: #5A6590; } .ds-field input:focus-visible { outline: 3px solid #E0552A; outline-offset: 3px; } .ds-field input[aria-invalid=\"true\"] { border-color: #E0552A; } .ds-field button { flex: none; height: 3.1rem; padding: 0 1.3rem; border: 0; border-radius: 2px; background: var(--vermelhao-escuro, #C2431B); color: #fff; font: inherit; font-weight: 700; cursor: pointer; transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-field button:hover { background: #A8381A; } .ds-field button:focus-visible { outline: 3px solid #E0552A; outline-offset: 3px; } .ds-field button:disabled { opacity: 0.6; cursor: progress; }"
+    },
+    {
+      "name": "Arrow Link",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "The one non-tile link form: bold cobalt text with the shared arrow, which nudges on hover.",
+      "html": "<a class=\"ds-link-arrow\" href=\"#\">Falar com ela no Instagram <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15M13 5.5 19.5 12 13 18.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-link-arrow { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--cobalto, #1E3FA6); text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; font-family: Archivo, system-ui, sans-serif; } .ds-link-arrow svg { width: 1.2rem; height: 1.2rem; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); } .ds-link-arrow:hover svg { transform: translateX(4px); } .ds-link-arrow:focus-visible { outline: 3px solid #E0552A; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Wall the Builders Laid",
+    "overview": "Every page is a tile panel in the tradition of Athos Bulcão's azulejo walls. Content does not sit in cards on a page. It is laid as glazed tiles in a square grid, and the lighter grout between them is the page itself. An artwork takes a block of whole cells, the way a painted tile takes its place in a wall. Text, the name, actions and prices are single-colour tiles beside it. Between them sit pattern tiles: a multi-band Truchet module that turns a quarter turn when touched, as Bulcão let the builders choose each piece's orientation.\n\nThe surface is flat, cool and bright: glaze white, cobalt, a little sea teal, and vermilion taken from the betta fish in her watercolour. There is no sheen, bevel or shadow. Depth comes only from the grout lines and from the change between colour planes. The type is one family, Archivo, used at two widths. The expanded cut at heavy weight speaks for headings and actions. The normal width carries reading text. Density is that of a wall, not a page: few words per tile, with the tiles doing the arranging.\n\nThe world refuses the white-cube artist site, with its hero over a uniform grid of identical cards. Cream grounds and serif display faces also have no place here.",
+    "keyCharacteristics": [
+      "A square-cell grid of 6, 4 or 2 columns with a constant 6px grout (5px on mobile) in the lighter ground colour.",
+      "On wide screens every panel shares one tile size, set so that the first panel's four rows fit in the first viewport.",
+      "Flat glaze colour planes with a 2px corner. No gradients, bevels or shadows.",
+      "Vermilion marks action. Cobalt fills whole tile regions. Deep ultramarine carries text.",
+      "Archivo at 125% width and weight 800 for display. Archivo at 100% width for text.",
+      "Pattern tiles rotate 90° per click with a long exponential ease-out."
+    ],
+    "rules": [
+      {
+        "name": "The Vermilion-Is-Action Rule",
+        "body": "A vermilion fill means a thing you can press: the shop tile and the submit button. A vermilion line means interaction state: the focus ring, the caret and the invalid border. Its one non-interactive appearance is the centre band of the pattern tile, where it is part of the glaze. Never fill an informational tile with vermilion.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lighter Grout Rule",
+        "body": "The grout (#F9FBFC) is always lighter than the glaze (#E7ECEF). Joints never darken.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Glaze Rule",
+        "body": "Every tile is one flat colour. Tiles carry no gradient, sheen, bevel, inner shadow or texture overlay. The single gradient in the build is a mask that fades the overflowing nav strip on mobile. It is a scroll cue, not a surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Widths Rule",
+        "body": "Headings, the wordmark and action labels are always 125% width at weight 800 with negative tracking. Reading text is always 100% width. Never use an intermediate width, and never use the expanded cut for running text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tile-Relative Type Rule",
+        "body": "Type inside a tile is sized in container units (cqi) of that tile and capped with clamp() or min(). Text grows and shrinks with the tile it is set in, not with the viewport.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Wall Rule",
+        "body": "On wide screens, all panels use the same tile size (`--tile-a`). A new panel never defines its own cell size. It re-maps areas on the shared grid.",
+        "section": "layout"
+      },
+      {
+        "name": "The Whole-Cell Rule",
+        "body": "Every block spans an integer number of cells, and the grout runs unbroken between them. Never offset, overlap or bleed a tile across a joint.",
+        "section": "layout"
+      },
+      {
+        "name": "The Grout-Is-Depth Rule",
+        "body": "If a surface needs to separate from its neighbour, it becomes its own tile with grout around it. It never gets a shadow or a border.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Any-Turn Rule",
+        "body": "A new pattern tile must meet every edge at exactly the same symmetric contact points as the existing module. If a tile breaks a join at any rotation, it is not part of this wall.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** lay every new block as whole cells on the shared grid, separated by the grout (6px, 5px on mobile).",
+      "**Do** use `--tile-a` for any new panel on wide screens, so the wall stays one wall.",
+      "**Do** reserve vermilion fills for things a person presses: Fired Vermilion (#C2431B) under white text, deepening to Kiln Vermilion (#A8381A) on hover.",
+      "**Do** set headings, the wordmark and action labels in Archivo at 125% width and weight 800, and reading text at 100% width.",
+      "**Do** size type inside tiles in cqi with a clamp, and bottom-align tile content.",
+      "**Do** keep the pattern tile's edge contacts at 31, 40.5, 50, 59.5 and 69 when you draw a new variant, so it joins at any rotation.",
+      "**Do** let pattern tiles rotate 90° per press on cubic-bezier(0.16, 1, 0.3, 1), and make the turn instant under reduced motion."
+    ],
+    "donts": [
+      "**Don't** add gradients, sheens, bevels or shadows to any tile. The glaze is flat and the grout carries the depth.",
+      "**Don't** fill an informational tile with vermilion, or set white text on Betta Vermilion (#E0552A).",
+      "**Don't** darken the grout below the glaze, or replace it with borders or divider lines.",
+      "**Don't** let a block straddle a joint, overlap a neighbour or size itself off the shared tile.",
+      "**Don't** introduce a cream ground, a serif face or a uniform grid of identical product cards.",
+      "**Don't** use a middle width of Archivo, or the expanded cut for running text."
+    ]
+  }
+}

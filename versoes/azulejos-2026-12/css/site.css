@@ -1,0 +1,624 @@
+/* Albuquerque Rosa — painel de azulejos */
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("../fonts/archivo-wdth-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("../fonts/archivo-wdth-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --rejunte: #F9FBFC;
+  --esmalte: #E7ECEF;
+  --cobalto: #1E3FA6;
+  --cobalto-claro: #CAD5F6;
+  --anil: #16204F;
+  --anil-suave: #3E4A7C;
+  --vermelhao: #E0552A;
+  --vermelhao-escuro: #C2431B;
+  --mar: #2C8F98;
+  --mar-escuro: #1C6870;
+
+  --grout: 6px;
+  --pad: clamp(12px, 2vw, 28px);
+  --navh: 3rem;
+  --cols: 6;
+  --largura: min(100vw, 1320px);
+  --tile: calc((var(--largura) - 2 * var(--pad) - (var(--cols) - 1) * var(--grout)) / var(--cols));
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+  scrollbar-color: var(--cobalto) var(--rejunte);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--rejunte);
+  color: var(--anil);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-stretch: 100%;
+  caret-color: var(--vermelhao);
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--cobalto); color: #fff; }
+
+img, svg { display: block; max-width: 100%; }
+
+h1, h2, h3, p { margin: 0; }
+
+h1, h2, h3 {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; }
+
+:focus-visible {
+  outline: 3px solid var(--vermelhao);
+  outline-offset: 3px;
+}
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- Faixa de navegação ---------- */
+
+.faixa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--grout);
+  max-width: calc(var(--largura));
+  margin: 0 auto;
+  padding: var(--pad) var(--pad) var(--grout);
+}
+
+.faixa__nav {
+  display: flex;
+  gap: var(--grout);
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.faixa__nav > * {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: var(--navh);
+  padding: 0 1rem;
+  background: var(--esmalte);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.faixa__nav a:hover { background: var(--cobalto); color: #fff; }
+
+.faixa__marca {
+  font-stretch: 125%;
+  font-weight: 800 !important;
+  color: var(--cobalto);
+}
+
+.faixa__sacola { color: var(--anil-suave); }
+
+.faixa__aviso {
+  flex: none;
+  font-size: 0.78rem;
+  color: var(--mar-escuro);
+  font-weight: 500;
+}
+
+/* ---------- Painel (a grade de azulejos) ---------- */
+
+.painel {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--tile));
+  grid-auto-rows: var(--tile);
+  gap: var(--grout);
+  justify-content: center;
+  padding: 0 var(--pad);
+}
+
+.az {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--esmalte);
+  border-radius: 2px;
+  container-type: inline-size;
+}
+
+.az--cobalto { background: var(--cobalto); color: #fff; }
+.az--mar { background: var(--mar-escuro); color: #fff; }
+
+.az--texto,
+.az--legenda,
+.az--cobalto,
+.az--degrau { padding: clamp(0.85rem, 6cqi, 1.6rem); }
+
+/* obra assentada no painel */
+.az--obra img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.az--obra figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  max-width: calc(100% - 1rem);
+  padding: 0.5rem 0.75rem 0.55rem;
+  background: var(--esmalte);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--anil);
+}
+
+.az--obra figcaption b {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+/* azulejo de padrão: gira ao toque */
+.az--padrao {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: var(--esmalte);
+}
+
+.az--padrao svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(var(--r, 0deg));
+  transition: transform 0.9s var(--ease);
+}
+
+.az--padrao:hover svg { filter: saturate(1.15); }
+
+.az--padrao:active svg { transition-duration: 0.6s; }
+
+/* ---------- Abertura ---------- */
+
+.painel--abertura {
+  grid-template-areas:
+    "obra obra obra nome nome nome"
+    "obra obra obra intro intro p1"
+    "obra obra obra legenda acao acao"
+    "obra obra obra p2 p3 lista";
+}
+
+.az--nome {
+  display: flex;
+  align-items: flex-end;
+}
+
+.az--nome h1 {
+  font-size: min(11.5cqi, 6rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+.az--texto p {
+  font-size: clamp(1rem, 4.6cqi, 1.3rem);
+  line-height: 1.4;
+  max-width: 34ch;
+}
+
+.az--intro,
+.painel--abertura .az--texto {
+  display: flex;
+  align-items: flex-end;
+}
+
+.az--legenda {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.15rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.legenda__titulo {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.legenda__nota { color: var(--anil-suave); }
+
+.az--acao,
+.az--lista {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  padding: clamp(0.85rem, 6cqi, 1.6rem);
+  text-decoration: none;
+  transition: background-color 0.35s var(--ease);
+}
+
+.az--acao {
+  background: var(--vermelhao-escuro);
+  color: #fff;
+}
+
+.az--acao:hover { background: #A8381A; }
+
+.acao__rotulo {
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 9cqi, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.acao__sub { font-size: 0.9rem; color: #fff; }
+
+.acao__seta {
+  position: absolute;
+  top: clamp(0.85rem, 6cqi, 1.6rem);
+  right: clamp(0.85rem, 6cqi, 1.6rem);
+  width: clamp(1.6rem, 14cqi, 2.6rem);
+  height: auto;
+  aspect-ratio: 1;
+  transition: transform 0.5s var(--ease);
+}
+
+.az--acao:hover .acao__seta,
+.az--lista:hover .acao__seta { transform: translateX(4px); }
+
+.az--lista {
+  font-weight: 700;
+  font-size: clamp(0.95rem, 9cqi, 1.15rem);
+  line-height: 1.2;
+}
+
+.az--lista:hover { background: #155259; }
+
+/* ---------- Seções ---------- */
+
+.secao { margin-top: clamp(3.5rem, 9vw, 7.5rem); }
+
+/* Galeria */
+.painel--galeria {
+  grid-template-areas:
+    "ceus ceus ceus agua agua p1"
+    "ceus ceus ceus agua agua crisantemo"
+    "ceus ceus ceus mulher mulher titulo"
+    "ceus ceus ceus mulher mulher titulo"
+    "arvores arvores arvores betta betta betta"
+    "arvores arvores arvores betta betta betta";
+}
+
+.az--titulo-secao {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.az--titulo-secao h2 { font-size: clamp(1.25rem, 13cqi, 2.4rem); }
+
+.az--titulo-secao p {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--cobalto-claro);
+}
+
+/* Escada de preços */
+.painel--escada {
+  grid-template-areas:
+    "titulo titulo titulo titulo original-img original-img"
+    "p1 p2 edicao edicao original-img original-img"
+    "print print edicao edicao original original";
+}
+
+.az--titulo-escada {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  background: transparent;
+  padding-left: 0;
+}
+
+.az--titulo-escada h2 { font-size: clamp(1.6rem, 6.4cqi, 3.4rem); }
+
+.az--titulo-escada p { font-size: 1.05rem; max-width: 52ch; }
+
+.az--degrau {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  text-decoration: none;
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+.az--degrau h3 { font-size: clamp(1.2rem, 8cqi, 2rem); }
+
+.az--degrau p { font-size: 0.92rem; line-height: 1.4; max-width: 38ch; }
+
+.degrau__preco {
+  margin-top: 0.3rem;
+  font-weight: 700;
+  font-size: 1rem !important;
+}
+
+.az--degrau-1:hover,
+.az--degrau-3:hover { background: #D7DFE5; }
+
+.az--degrau-2:hover { background: #18338A; }
+
+.az--degrau-2 p { color: var(--cobalto-claro); }
+.az--degrau-2 .degrau__preco { color: #fff; }
+
+.nota-prototipo {
+  max-width: calc(var(--largura) - 2 * var(--pad));
+  margin: 0.9rem auto 0;
+  padding: 0 var(--pad);
+  font-size: 0.8rem;
+  color: var(--anil-suave);
+}
+
+/* Encomendas e lista */
+.painel--fecho {
+  grid-template-areas:
+    "encomendas encomendas encomendas lista lista lista"
+    "encomendas encomendas encomendas lista lista lista";
+}
+
+.az--encomendas,
+.az--lista-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.85rem;
+}
+
+.az--encomendas h2,
+.az--lista-form h2 { font-size: clamp(1.5rem, 7cqi, 2.8rem); margin-bottom: 0.25rem; }
+
+.az--encomendas p,
+.az--lista-form p { max-width: 46ch; font-size: 1rem; }
+
+.az--lista-form > p { color: var(--cobalto-claro); }
+
+.link-seta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  font-weight: 700;
+  color: var(--cobalto);
+}
+
+.link-seta svg { width: 1.2rem; height: 1.2rem; transition: transform 0.5s var(--ease); }
+.link-seta:hover svg { transform: translateX(4px); }
+
+.az--lista-form label {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.lista__campo {
+  display: flex;
+  gap: var(--grout);
+  flex-wrap: wrap;
+}
+
+.lista__campo input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  height: 3.1rem;
+  padding: 0 1rem;
+  border: 2px solid transparent;
+  border-radius: 2px;
+  background: var(--esmalte);
+  color: var(--anil);
+  font: inherit;
+}
+
+.lista__campo input::placeholder { color: #5A6590; }
+
+.lista__campo input[aria-invalid="true"] { border-color: var(--vermelhao); }
+
+.lista__campo button {
+  flex: none;
+  height: 3.1rem;
+  padding: 0 1.3rem;
+  border: 0;
+  border-radius: 2px;
+  background: var(--vermelhao-escuro);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease);
+}
+
+.lista__campo button:hover { background: #A8381A; }
+.lista__campo button:disabled { opacity: 0.6; cursor: progress; }
+
+.lista__msg { min-height: 1.4em; font-size: 0.9rem !important; color: #fff !important; }
+.lista__msg[data-tipo="erro"] { color: #FFD3C4 !important; }
+
+/* Rodapé */
+.rodape {
+  max-width: calc(var(--largura) - 2 * var(--pad));
+  margin: clamp(3rem, 7vw, 6rem) auto 0;
+  padding: 1.5rem var(--pad) 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  font-size: 0.88rem;
+}
+
+.rodape__nota {
+  flex-basis: 100%;
+  max-width: 68ch;
+  color: var(--anil-suave);
+}
+
+/* ---------- Telas largas: a primeira tela cabe inteira ---------- */
+
+@media (min-width: 701px) {
+  :root {
+    --tile-a: min(
+      calc((var(--largura) - 2 * var(--pad) - (var(--cols) - 1) * var(--grout)) / var(--cols)),
+      calc((100svh - var(--navh) - 2 * var(--pad) - 4 * var(--grout) - 0.5rem) / 4)
+    );
+  }
+  /* uma parede só: todos os painéis usam o mesmo azulejo da primeira tela,
+     e faixa, notas e rodapé alinham com as mesmas bordas */
+  .painel { --tile: var(--tile-a); }
+  .faixa { max-width: calc(var(--cols) * var(--tile-a) + (var(--cols) - 1) * var(--grout) + 2 * var(--pad)); }
+  .nota-prototipo,
+  .rodape { max-width: calc(var(--cols) * var(--tile-a) + (var(--cols) - 1) * var(--grout)); padding-inline: 0; }
+}
+
+/* ---------- Tablet: 4 colunas ---------- */
+
+@media (max-width: 1100px) {
+  :root { --cols: 4; }
+
+  .az--so-desktop { display: none; }
+
+  .painel--abertura {
+    grid-template-areas:
+      "obra obra nome nome"
+      "obra obra intro intro"
+      "obra obra acao acao"
+      "legenda p1 lista p2";
+  }
+
+  .painel--galeria {
+    grid-template-areas:
+      "ceus ceus agua agua"
+      "ceus ceus agua agua"
+      "ceus ceus titulo titulo"
+      "mulher mulher p1 crisantemo"
+      "mulher mulher betta betta"
+      "arvores arvores betta betta";
+  }
+
+  .painel--escada {
+    grid-template-areas:
+      "titulo titulo p1 p2"
+      "print print original-img original-img"
+      "edicao edicao original-img original-img"
+      "edicao edicao original original";
+  }
+
+  .painel--fecho {
+    grid-template-areas:
+      "encomendas encomendas lista lista"
+      "encomendas encomendas lista lista";
+  }
+
+  .faixa__aviso { display: none; }
+}
+
+/* ---------- Celular: 2 colunas ---------- */
+
+@media (max-width: 700px) {
+  :root { --cols: 2; --grout: 5px; }
+
+  .az--so-largo { display: none; }
+
+  .painel { grid-auto-rows: minmax(var(--tile), auto); }
+
+  /* no celular, obra + nome + loja cabem na primeira tela */
+  .painel--abertura {
+    grid-template-rows: var(--tile) var(--tile) auto auto auto var(--tile) var(--tile);
+    grid-template-areas:
+      "obra obra"
+      "obra obra"
+      "nome nome"
+      "acao acao"
+      "intro intro"
+      "legenda p1"
+      "lista p2";
+  }
+
+  .painel--abertura .az--nome,
+  .painel--abertura .az--acao,
+  .painel--abertura .az--texto { min-height: 0; padding-block: 1.1rem; }
+
+  .painel--abertura .az--acao { padding-right: 4.5rem; }
+  .painel--abertura .acao__seta { top: 50%; translate: 0 -50%; }
+
+  .painel--galeria {
+    grid-template-areas:
+      "ceus ceus"
+      "ceus ceus"
+      "ceus ceus"
+      "titulo titulo"
+      "agua agua"
+      "agua agua"
+      "mulher mulher"
+      "mulher mulher"
+      "p1 crisantemo"
+      "arvores arvores"
+      "betta betta"
+      "betta betta";
+  }
+
+  .painel--escada {
+    grid-template-areas:
+      "titulo titulo"
+      "print print"
+      "edicao edicao"
+      "original original";
+  }
+
+  .painel--fecho {
+    grid-template-areas:
+      "encomendas encomendas"
+      "lista lista";
+  }
+
+  .faixa { padding-bottom: var(--grout); }
+  .faixa__so-largo { display: none !important; }
+  .faixa__nav {
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+    padding-right: 2rem;
+  }
+  .faixa__nav > * { padding: 0 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

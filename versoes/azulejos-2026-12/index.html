@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Albuquerque Rosa · desenhos e aquarelas de Juliana Rosa</title>
+  <meta name="description" content="Desenhos e aquarelas feitos à mão por Juliana Rosa, em Goiânia. Prints, edições numeradas e originais.">
+  <link rel="preload" href="fonts/archivo-wdth-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Ladrilho modular: faixas concêntricas em dois cantos opostos.
+           Toda borda recebe as faixas nos mesmos pontos (31, 40.5, 50, 59.5, 69),
+           simétricos em torno do meio; por isso as peças vizinhas se completam
+           em qualquer giro de 90°, e cada giro refaz a figura do painel. -->
+      <symbol id="ladrilho-arcos" viewBox="0 0 100 100">
+        <rect width="100" height="100" fill="var(--esmalte)"/>
+        <g fill="none" stroke-width="5">
+          <path d="M31 0 A31 31 0 0 1 0 31 M69 100 A31 31 0 0 1 100 69" stroke="var(--mar)"/>
+          <path d="M40.5 0 A40.5 40.5 0 0 1 0 40.5 M59.5 100 A40.5 40.5 0 0 1 100 59.5" stroke="var(--cobalto)"/>
+          <path d="M50 0 A50 50 0 0 1 0 50 M50 100 A50 50 0 0 1 100 50" stroke="var(--vermelhao)"/>
+          <path d="M59.5 0 A59.5 59.5 0 0 1 0 59.5 M40.5 100 A59.5 59.5 0 0 1 100 40.5" stroke="var(--cobalto)"/>
+          <path d="M69 0 A69 69 0 0 1 0 69 M31 100 A69 69 0 0 1 100 31" stroke="var(--mar)"/>
+        </g>
+      </symbol>
+      <symbol id="ladrilho-ondas" viewBox="0 0 100 100">
+        <use href="#ladrilho-arcos" transform="rotate(90 50 50)"/>
+      </symbol>
+      <symbol id="seta" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 5.5 19.5 12 13 18.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="faixa">
+    <nav class="faixa__nav" aria-label="Principal">
+      <a class="faixa__marca" href="#topo">Albuquerque Rosa</a>
+      <a href="#loja">Loja</a>
+      <a href="#obras">Obras</a>
+      <a href="#encomendas">Encomendas</a>
+      <a class="faixa__so-largo" href="#lista">Lista</a>
+      <span class="faixa__sacola" aria-label="Sacola vazia">Sacola 0</span>
+    </nav>
+    <p class="faixa__aviso">Protótipo: títulos, preços e fotos provisórios</p>
+  </header>
+
+  <main id="topo">
+    <!-- Primeira tela: o painel -->
+    <section class="painel painel--abertura" aria-label="Apresentação">
+      <figure class="az az--obra" style="grid-area: obra">
+        <img src="img/betta-peonias.jpg" width="648" height="1050"
+             alt="Aquarela de um peixe betta vermelho e laranja nadando entre peônias rosadas e manchas de azul, como cacos de azulejo.">
+      </figure>
+
+      <div class="az az--cobalto az--nome" style="grid-area: nome">
+        <h1>Albuquerque<br>Rosa</h1>
+      </div>
+
+      <div class="az az--texto" style="grid-area: intro">
+        <p>Desenhos e aquarelas de Juliana Rosa, feitos à mão em Goiânia. Do print à obra original.</p>
+      </div>
+
+      <div class="az az--legenda" style="grid-area: legenda">
+        <p class="legenda__titulo">Betta e peônias</p>
+        <p>Aquarela sobre papel, 2025</p>
+        <p class="legenda__nota">Título e medidas a confirmar</p>
+      </div>
+
+      <a class="az az--acao" style="grid-area: acao" href="#loja">
+        <span class="acao__rotulo">Ver a loja</span>
+        <span class="acao__sub">Prints, edições e originais</span>
+        <svg class="acao__seta" aria-hidden="true"><use href="#seta"/></svg>
+      </a>
+
+      <a class="az az--mar az--lista" style="grid-area: lista" href="#lista">
+        <span>Avise-me dos lançamentos</span>
+        <svg class="acao__seta" aria-hidden="true"><use href="#seta"/></svg>
+      </a>
+
+      <button class="az az--padrao" style="grid-area: p1; --r: 0deg" type="button" aria-label="Girar este azulejo">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ladrilho-arcos"/></svg>
+      </button>
+      <button class="az az--padrao" style="grid-area: p2; --r: 90deg" type="button" aria-label="Girar este azulejo">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ladrilho-ondas"/></svg>
+      </button>
+      <button class="az az--padrao az--so-desktop" style="grid-area: p3; --r: 180deg" type="button" aria-label="Girar este azulejo">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ladrilho-arcos"/></svg>
+      </button>
+    </section>
+
+    <!-- Obras: natureza e mar -->
+    <section class="secao" id="obras" aria-labelledby="obras-titulo">
+      <div class="painel painel--galeria">
+        <figure class="az az--obra" style="grid-area: ceus">
+          <img src="img/ceus.jpg" width="738" height="980" loading="lazy"
+               alt="Quatro pequenos céus em aquarela lado a lado: azul com nuvens brancas, pôr do sol roxo e laranja, céu violeta com nuvens douradas e nuvens amarelas em azul claro.">
+          <figcaption><b>Título a confirmar</b> Quatro céus · aquarela, 2025</figcaption>
+        </figure>
+        <figure class="az az--obra" style="grid-area: agua">
+          <img src="img/agua-viva.jpg" width="738" height="783" loading="lazy"
+               alt="Desenho em lápis de cor de um rosto de mulher sob uma água-viva laranja, com tentáculos em folhas coloridas no lugar do cabelo.">
+          <figcaption><b>Título a confirmar</b> Água-viva humanizada · lápis de cor, 2025</figcaption>
+        </figure>
+        <figure class="az az--obra" style="grid-area: mulher">
+          <img src="img/mulher-mar.jpg" width="738" height="734" loading="lazy"
+               alt="Retrato em marcador de uma mulher com cabelos azuis ondulados como o mar, cercada de corais vermelhos, peixes e bolhas.">
+          <figcaption><b>Título a confirmar</b> Retrato com corais · marcador, 2025</figcaption>
+        </figure>
+        <div class="az az--cobalto az--titulo-secao" style="grid-area: titulo">
+          <h2 id="obras-titulo">Do mar e do jardim</h2>
+          <p>Peixes, flores, árvores e céus: o caderno dela volta sempre a eles.</p>
+        </div>
+        <button class="az az--padrao" style="grid-area: p1; --r: 270deg" type="button" aria-label="Girar este azulejo">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ladrilho-ondas"/></svg>
+        </button>
+        <figure class="az az--obra" style="grid-area: arvores">
+          <img src="img/arvores.jpg" width="738" height="513" loading="lazy"
+               alt="Estudo de duas árvores em aquarela verde ao lado da paleta de tintas aberta e dos pincéis.">
+          <figcaption><b>Título a confirmar</b> Duas árvores · aquarela, 2025</figcaption>
+        </figure>
+        <figure class="az az--obra" style="grid-area: betta">
+          <img src="img/betta-lapis.jpg" width="738" height="637" loading="lazy"
+               alt="Peixe betta em lápis de cor com nadadeiras longas em vermelho e lilás, desenhado em caderno espiral.">
+          <figcaption><b>Título a confirmar</b> Betta · lápis de cor, 2023</figcaption>
+        </figure>
+        <figure class="az az--obra" style="grid-area: crisantemo">
+          <img src="img/crisantemo.jpg" width="738" height="882" loading="lazy"
+               alt="Crisântemo em lápis de cor com pétalas roxas e verde-limão sobre um círculo laranja.">
+          <figcaption><b>Título a confirmar</b> Crisântemo · lápis de cor, 2025</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Loja: a escada de preços -->
+    <section class="secao" id="loja" aria-labelledby="loja-titulo">
+      <div class="painel painel--escada">
+        <div class="az az--texto az--titulo-escada" style="grid-area: titulo">
+          <h2 id="loja-titulo">Comece pelo degrau que couber</h2>
+          <p>A mesma obra pode vir em três formas. Dá para começar por um print e voltar depois para o original.</p>
+        </div>
+        <button class="az az--padrao az--so-largo" style="grid-area: p1; --r: 90deg" type="button" aria-label="Girar este azulejo">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ladrilho-arcos"/></svg>
+        </button>
+
+        <button class="az az--padrao az--so-largo" style="grid-area: p2; --r: 270deg" type="button" aria-label="Girar este azulejo">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ladrilho-arcos"/></svg>
+        </button>
+
+        <a class="az az--degrau az--degrau-1" style="grid-area: print" href="#lista">
+          <h3>Print</h3>
+          <p>Impressão fine art em formato pequeno. Papel e tamanhos a confirmar.</p>
+          <p class="degrau__preco">a partir de R$ —</p>
+        </a>
+
+        <a class="az az--cobalto az--degrau az--degrau-2" style="grid-area: edicao" href="#lista">
+          <h3>Edição limitada</h3>
+          <p>Poucas cópias, assinadas e numeradas à mão, com certificado de autenticidade.</p>
+          <p class="degrau__preco">a partir de R$ —</p>
+        </a>
+
+        <figure class="az az--obra az--so-largo" style="grid-area: original-img">
+          <img src="img/detalhe-betta.jpg" width="480" height="480" loading="lazy"
+               alt="Detalhe das escamas e do olho de um peixe betta desenhado em lápis de cor.">
+        </figure>
+        <a class="az az--degrau az--degrau-3" style="grid-area: original" href="#lista">
+          <h3>Original</h3>
+          <p>A peça única, feita pela mão dela, com certificado.</p>
+          <p class="degrau__preco">preço por obra — a definir</p>
+        </a>
+      </div>
+      <p class="nota-prototipo">Preços ainda não definidos. Os botões da loja vão levar ao checkout escolhido.</p>
+    </section>
+
+    <!-- Encomendas e lista -->
+    <section class="secao" aria-label="Encomendas e lista de lançamentos">
+      <div class="painel painel--fecho">
+        <div class="az az--texto az--encomendas" id="encomendas" style="grid-area: encomendas">
+          <h2>Encomendas</h2>
+          <p>Retratos, obras sob medida e murais. Um dos projetos dela é a parede de um quarto infantil.</p>
+          <p>Conte a ideia, o tamanho e o prazo, e ela responde com o valor e a forma de trabalhar.</p>
+          <a class="link-seta" href="https://www.instagram.com/ju_rosa_/" rel="noopener">Falar com ela no Instagram <svg aria-hidden="true"><use href="#seta"/></svg></a>
+        </div>
+
+        <form class="az az--cobalto az--lista-form" id="lista" style="grid-area: lista" novalidate>
+          <h2>Lista de lançamentos</h2>
+          <p>As edições saem com data marcada. Quem está na lista fica sabendo antes de todo mundo.</p>
+          <label for="email">Seu e-mail</label>
+          <div class="lista__campo">
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nome@exemplo.com" required aria-describedby="lista-msg">
+            <button type="submit">Entrar na lista</button>
+          </div>
+          <p class="lista__msg" id="lista-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><b>Albuquerque Rosa</b> · Juliana Rosa · Goiânia, GO</p>
+    <p><a href="https://www.instagram.com/ju_rosa_/" rel="noopener">Instagram @ju_rosa_</a></p>
+    <p class="rodape__nota">Os azulejos de padrão giram ao toque, como nos painéis de Athos Bulcão, em que os próprios assentadores escolhiam a posição de cada peça.</p>
+  </footer>
+
+  <script src="js/painel.js" defer></script>
+</body>
+</html>

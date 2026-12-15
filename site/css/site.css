@@ -1,0 +1,400 @@
+/* Albuquerque Rosa: uma folha de papel de aquarela */
+
+@font-face {
+  font-family: "Ysabeau";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/ysabeau-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Ysabeau";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/ysabeau-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Ysabeau";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/ysabeau-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --papel: #F7F6F2;
+  --texto: #232C47;
+  --texto-suave: #343D5B;
+  --carmim: #AA2C54;
+  --carmim-fundo: #8E1F42;
+  --mar: #1C7080;
+
+  --pad: clamp(1.25rem, 7.4vw, 8rem);
+  --vao: clamp(1rem, 2.4vw, 2.5rem);
+  --secao: clamp(5rem, 12vw, 10.5rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+  scrollbar-color: var(--mar) var(--papel);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  position: relative;
+  margin: 0;
+  overflow-x: clip;
+  background: var(--papel) url("../img/papel.webp") 0 0 / 640px 640px;
+  color: var(--texto);
+  font-family: "Ysabeau", "Gill Sans", "Optima", sans-serif;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums;
+  caret-color: var(--carmim);
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: #E3B9C8; color: var(--texto); }
+
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, p, figure { margin: 0; }
+b { font-weight: 600; }
+
+h1, h2, h3 { font-weight: 300; line-height: 1.02; letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font-size: clamp(2.5rem, 5vw, 4.25rem); }
+
+:focus-visible { outline: 2px solid var(--carmim); outline-offset: 4px; border-radius: 3px; }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- a folha e o pincel ---------- */
+
+.folha { position: absolute; inset: 0 auto auto 0; z-index: 0; max-width: none; pointer-events: none; }
+.topo, main, .rodape { position: relative; z-index: 1; }
+
+/* a gota ao lado do cursor mostra a cor que está no pincel */
+.gota {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 3;
+  width: 11px;
+  height: 11px;
+  margin: 15px 0 0 11px;
+  border-radius: 52% 48% 55% 45% / 46% 54% 48% 52%;
+  background: var(--tinta, var(--mar));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, scale 0.4s var(--ease), background-color 0.35s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pinta body:hover .gota { opacity: 0.85; }
+  .pinta body:hover .gota--some { opacity: 0; scale: 0.2; }
+}
+
+/* ---------- topo ---------- */
+
+.topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.6rem var(--pad) 0;
+}
+.topo__marca { font-size: 1.3rem; font-weight: 500; white-space: nowrap; color: inherit; text-decoration: none; }
+.topo__nav { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); white-space: nowrap; }
+.topo__nav > * { padding: 0.5rem 0; }
+.topo__nav a {
+  color: inherit;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.35em;
+  transition: text-decoration-color 0.3s;
+}
+.topo__nav a:hover { text-decoration-color: var(--carmim); }
+.topo__sacola { color: var(--texto-suave); }
+
+/* ---------- elos e botões ---------- */
+
+.elo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: underline var(--carmim) 1.5px;
+  text-underline-offset: 0.32em;
+  transition: text-underline-offset 0.4s var(--ease);
+}
+.elo:hover { text-underline-offset: 0.2em; }
+.elo svg { width: 1.4rem; height: 1.4rem; transition: translate 0.5s var(--ease); }
+.elo:hover svg { translate: 4px 0; }
+
+/* o botão é uma aguada de carmim: no hover entra a segunda demão */
+.botao {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  min-height: 4rem;
+  padding: 0.4rem 2.4rem 0.5rem;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 600 1.25rem/1.2 "Ysabeau", "Gill Sans", sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.botao::before,
+.botao::after {
+  content: "";
+  position: absolute;
+  inset: -3px -6px;
+  z-index: -1;
+  background: url("../img/aguada-botao.webp") 0 0 / 100% 100% no-repeat;
+}
+.botao::after { background-image: url("../img/aguada-botao-viva.webp"); opacity: 0; transition: opacity 0.5s var(--ease); }
+.botao:hover::after, .botao:active::after { opacity: 1; }
+.botao:active { translate: 0 1px; }
+
+/* ---------- abertura ---------- */
+
+.abertura {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: var(--vao);
+  min-height: min(calc(100svh - 5.2rem), 58rem);
+  padding: clamp(1.25rem, 4vh, 3rem) var(--pad) 1.5rem;
+}
+.abertura h1 {
+  grid-area: 1 / 1 / 2 / 8;
+  z-index: 1;
+  font-size: clamp(3.4rem, 7.6vw, 6rem);
+  font-weight: 200;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  pointer-events: none;
+}
+.abertura__obra {
+  grid-area: 1 / 5 / 3 / 13;
+  align-self: start;
+  justify-self: end;
+  width: min(108%, calc((100svh - 17rem) * 1.18), 62rem);
+  margin: 0.5rem calc(var(--pad) * -0.45) 0 0;
+}
+.abertura__obra img { width: 100%; }
+.abertura__obra figcaption { width: fit-content; margin: 0.2rem calc(var(--pad) * 0.45) 0 auto; text-align: right; }
+.abertura__texto { grid-area: 2 / 1 / 3 / 5; align-self: start; max-width: 21rem; padding-top: clamp(1.5rem, 5vh, 3rem); }
+.abertura__texto > p { font-size: 1.3rem; line-height: 1.42; text-wrap: pretty; }
+.abertura__acoes { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; margin-top: 1.6rem; }
+
+.convite { grid-area: 3 / 1 / 4 / 9; align-self: end; padding-top: 1.25rem; font-style: italic; font-size: 1.125rem; color: var(--texto-suave); }
+.convite__toque { display: none; }
+.convite, .bandeja { visibility: hidden; }
+.pinta .convite, .pinta .bandeja { visibility: visible; }
+@media (hover: none) {
+  .convite__mouse { display: none; }
+  .convite__toque { display: inline; }
+}
+
+/* bandeja de tintas */
+.bandeja { display: flex; align-items: center; gap: 0.15rem; }
+.pote, .lavar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.pote::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  border-radius: 54% 46% 51% 49% / 47% 55% 45% 53%;
+  background: radial-gradient(circle at 46% 42%, color-mix(in srgb, var(--tinta) 72%, #fff) 0 30%, var(--tinta) 74%, color-mix(in srgb, var(--tinta) 82%, #000));
+  transition: scale 0.45s var(--ease);
+}
+.pote:nth-child(even)::before { border-radius: 47% 53% 46% 54% / 54% 47% 53% 46%; rotate: 40deg; }
+.pote:hover::before { scale: 1.2; }
+.pote[aria-pressed="true"]::before { scale: 1.45; }
+.lavar { font: 500 0.95rem/1 "Ysabeau", sans-serif; }
+.lavar svg { width: 26px; height: 26px; transition: translate 0.45s var(--ease); }
+.lavar:hover svg { translate: 0 3px; }
+
+@media (min-width: 1101px) {
+  .bandeja { position: fixed; left: max(0.5rem, calc(var(--pad) / 2 - 30px)); top: 50%; translate: 0 -50%; z-index: 2; flex-direction: column; }
+  .lavar { height: auto; padding-top: 0.5rem; }
+}
+
+/* ---------- obras ---------- */
+
+figcaption { margin-top: 0.7rem; font-size: 1rem; line-height: 1.35; color: var(--texto-suave); }
+figcaption b { display: block; color: var(--texto); font-size: 1.0625rem; }
+
+.obras {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--vao);
+  row-gap: clamp(3rem, 6vw, 6rem);
+  align-items: start;
+  padding: var(--secao) var(--pad) 0;
+}
+.obra img { width: 100%; }
+
+.obra--rigi { grid-area: 1 / 1 / 2 / 9; }
+.obras__titulo { grid-area: 1 / 9 / 2 / 13; align-self: end; padding-bottom: 3.6rem; }
+.obras__titulo p { margin-top: 1rem; max-width: 24rem; }
+.obras__titulo .provisorio { font-size: 1.0625rem; font-style: italic; color: var(--texto-suave); }
+
+.obra--fritilaria { grid-area: 2 / 1 / 3 / 6; }
+.obra--hammamet { grid-area: 2 / 7 / 3 / 11; margin-top: 5rem; }
+.obra--barco { grid-area: 3 / 1 / 4 / 7; margin-top: 2rem; }
+.obra--lebre { grid-area: 3 / 7 / 4 / 13; }
+.obra--jardim { grid-area: 4 / 3 / 5 / 13; }
+
+/* ---------- loja: a mesma obra cresce a cada degrau ---------- */
+
+.loja {
+  display: grid;
+  grid-template-columns: 2.8fr 3.4fr 5fr;
+  grid-template-rows: repeat(5, auto);
+  column-gap: clamp(1.5rem, 4.5vw, 5rem);
+  padding: var(--secao) var(--pad) 0;
+}
+.loja__titulo { grid-area: 1 / 1 / 2 / 3; align-self: start; }
+.loja__titulo p { margin-top: 1.1rem; max-width: 34rem; }
+
+.degrau {
+  grid-row: 1 / 6;
+  display: grid;
+  grid-template-rows: subgrid;
+  color: inherit;
+  text-decoration: none;
+}
+.degrau img { width: 100%; align-self: end; }
+.degrau--print { grid-column: 1; }
+.degrau--edicao { grid-column: 2; }
+.degrau--original { grid-column: 3; }
+.degrau--print img { width: 74%; }
+.degrau--edicao img { width: 88%; }
+.degrau__traco {
+  height: 1.6rem;
+  margin: 0.9rem 0 0.8rem;
+  background: 0 0 / 100% 100% no-repeat;
+  transform-origin: 0 50%;
+  scale: 0.62 1;
+  transition: scale 0.8s var(--ease);
+}
+.degrau:hover .degrau__traco, .degrau:focus-visible .degrau__traco { scale: 1 1; }
+.degrau--print .degrau__traco { background-image: url("../img/diluicao-1.webp"); }
+.degrau--edicao .degrau__traco { background-image: url("../img/diluicao-2.webp"); }
+.degrau--original .degrau__traco { background-image: url("../img/diluicao-3.webp"); }
+.degrau h3 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 400; }
+.degrau p { margin-top: 0.5rem; max-width: 24rem; }
+.degrau .degrau__preco { margin-top: 0.6rem; font-weight: 600; }
+.loja__nota { grid-column: 1 / -1; margin-top: 2.2rem; max-width: 46rem; font-size: 1rem; color: var(--texto-suave); }
+
+/* ---------- encomendas e lista ---------- */
+
+.fecho {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  column-gap: clamp(2rem, 8vw, 9rem);
+  padding: var(--secao) var(--pad) 0;
+}
+.fecho h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+.fecho p { margin-top: 1rem; max-width: 30rem; }
+.encomendas .elo { margin-top: 1.5rem; }
+
+.lista label { display: block; margin-top: 1.6rem; font-weight: 500; }
+.lista__campo { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 1.6rem; margin-top: 0.1rem; }
+.lista input {
+  flex: 1 1 15rem;
+  min-width: 0;
+  height: 3.6rem;
+  padding: 0 0.2rem;
+  border: 0;
+  border-bottom: 1.5px solid var(--texto);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: 400 1.35rem "Ysabeau", sans-serif;
+}
+.lista input::placeholder { color: #4C546F; opacity: 1; }
+.lista input[aria-invalid="true"] { border-color: var(--carmim); }
+.lista .lista__msg { min-height: 3em; margin-top: 0.8rem; font-size: 1.0625rem; }
+.lista__msg[data-tipo="erro"] { color: var(--carmim-fundo); font-weight: 500; }
+
+/* ---------- rodapé ---------- */
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2.5rem;
+  padding: clamp(4rem, 8vw, 7rem) var(--pad) 3rem;
+  font-size: 1.0625rem;
+}
+.rodape .elo { font-weight: 400; }
+.rodape__nota { flex-basis: 100%; color: var(--texto-suave); }
+
+/* ---------- tablet ---------- */
+
+@media (max-width: 1100px) {
+  .abertura { min-height: 0; grid-template-rows: none; }
+  .abertura__obra { margin-top: 2.5rem; }
+  .abertura__texto { grid-area: 3 / 1 / 4 / 8; padding-top: 1rem; max-width: 26rem; }
+  .bandeja { grid-area: 4 / 1 / 5 / 13; margin: 2.5rem 0 0 -10px; }
+  .convite { grid-area: 5 / 1 / 6 / 13; padding-top: 0.4rem; }
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 700px) {
+  body { font-size: 1.125rem; }
+  .topo { padding-top: 1rem; flex-wrap: wrap; gap: 0 1.5rem; }
+  .topo__nav { gap: 1.25rem; font-size: 1.0625rem; }
+  .topo__so-largo { display: none; }
+
+  .abertura { display: flex; flex-direction: column; padding-top: 1.1rem; }
+  .abertura h1 { font-size: clamp(3rem, 16.2vw, 5rem); }
+  .abertura__obra { align-self: stretch; width: auto; margin: -1.2rem calc(var(--pad) * -0.6) 0; }
+  .abertura__obra figcaption { margin: 0 calc(var(--pad) * 0.6) 0 auto; }
+  .abertura__texto { max-width: none; padding-top: 1rem; }
+  .abertura__texto > p { font-size: 1.1875rem; }
+  .abertura__acoes { margin-top: 1rem; }
+  .bandeja { margin-top: 2rem; }
+
+  .obras { display: flex; flex-direction: column; align-items: stretch; gap: 3rem; }
+  .obras > * { margin-top: 0; }
+  .obras__titulo { order: -1; padding: 0; }
+  .obra--rigi, .obra--jardim { margin-inline: calc(var(--pad) * -0.6); }
+  .obra--rigi figcaption, .obra--jardim figcaption { margin-left: calc(var(--pad) * 0.6); }
+  .obra--fritilaria { width: 84%; }
+  .obra--hammamet { width: 72%; align-self: flex-end; }
+
+  .loja { display: block; }
+  .degrau { display: block; margin-top: 3rem; }
+  .degrau--print img { width: 42%; }
+  .degrau--edicao img { width: 66%; }
+  .degrau__traco { display: block; }
+
+  .fecho { display: block; }
+  .lista { margin-top: 4.5rem; }
+  .lista .botao { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T18:00:00Z",
+  "title": "Design System: Albuquerque Rosa, protótipo em acrílica",
+  "extensions": {
+    "colorMeta": {
+      "gesso": {
+        "role": "neutral",
+        "displayName": "Canvas-board Gesso"
+      },
+      "texto": {
+        "role": "neutral",
+        "displayName": "Payne's Grey"
+      },
+      "texto-suave": {
+        "role": "neutral",
+        "displayName": "Thinned Payne's Grey"
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Placeholder Grey"
+      },
+      "magenta": {
+        "role": "primary",
+        "displayName": "Quinacridone Magenta"
+      },
+      "magenta-fundo": {
+        "role": "primary",
+        "displayName": "Deep Magenta"
+      },
+      "ftalo": {
+        "role": "secondary",
+        "displayName": "Phthalo Blue"
+      },
+      "ftalo-fundo": {
+        "role": "secondary",
+        "displayName": "Deep Phthalo"
+      },
+      "amarelo": {
+        "role": "tertiary",
+        "displayName": "Cadmium Yellow"
+      },
+      "verde-ftalo": {
+        "role": "tertiary",
+        "displayName": "Phthalo Green"
+      },
+      "siena": {
+        "role": "tertiary",
+        "displayName": "Burnt Sienna"
+      },
+      "branco-titanio": {
+        "role": "tertiary",
+        "displayName": "Titanium White"
+      },
+      "no-azul": {
+        "role": "neutral",
+        "displayName": "Text on Phthalo"
+      },
+      "no-azul-suave": {
+        "role": "neutral",
+        "displayName": "Secondary Text on Phthalo"
+      },
+      "selecao": {
+        "role": "neutral",
+        "displayName": "Selection"
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Notebook Paper"
+      },
+      "grade": {
+        "role": "neutral",
+        "displayName": "Printed Grid"
+      },
+      "lapis": {
+        "role": "neutral",
+        "displayName": "Graphite"
+      }
+    },
+    "components": {
+      "faca": "SVG palette-knife cursor over the card and the works; paint fill = loaded colour, opacity = remaining load",
+      "bandeja": "six raster knife dabs + Raspar toggle + Limpar",
+      "botao": "raster magenta knife stroke; second coat sweeps in on hover",
+      "degrau__camada": "yellow knife stroke thickening from print to original",
+      "prova": "colour-test card: WebGL2 canvas at device resolution on a gesso board; the only place the visitor paints (js/acrilica.js)",
+      "nota": "pencil note in Kalam, graphite, aria-hidden, optional small SVG sketch; physics must be correct",
+      "cota": "technical dimension line in graphite with the real size in Kalam; caption repeats the size as text"
+    },
+    "regenerate": "python ferramentas/preparar_acrilica.py referencias/placeholders/acrilica versoes/acrilica-2026-12 [caderno tela campo botao degrau pingo obras]"
+  }
+}
